@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria CompTIA Security+: Módulo IV - Aulas 89 a 97 (Edição Completa)</title>
+    <style>
+        /* Estilos Globais da Mentoria */
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 25px; background-color: #f4f6f9; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
+        h1 { color: #800080; text-align: center; margin-bottom: 30px; border-bottom: 4px solid #800080; padding-bottom: 15px; }
+        h2 { color: #007bff; border-left: 5px solid #007bff; padding-left: 15px; margin-top: 40px; margin-bottom: 20px; font-size: 1.8em; }
+        h3 { color: #dc3545; margin-top: 25px; border-bottom: 1px dashed #dc3545; padding-bottom: 5px; font-size: 1.4em; }
+        .code-block { background-color: #272c34; color: #e8e8e8; padding: 15px; border-radius: 6px; overflow-x: auto; margin-top: 15px; font-family: monospace; font-size: 0.9em; }
+        .simulation-box { margin-top: 25px; padding: 25px; border: 2px solid #ffc107; border-radius: 8px; background-color: #fff3cd; }
+        .output { margin-top: 15px; padding: 20px; border: 2px solid #ccc; background-color: #d9edf7; min-height: 50px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; }
+        .vulnerable { color: #dc3545; font-weight: bold; }
+        .mitigation { color: #28a745; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .toc a { display: block; padding: 5px 0; text-decoration: none; color: #007bff; font-weight: 500; border-bottom: 1px dotted #e9ecef; }
+        .toc a:hover { color: #800080; }
+        .objectives { background-color: #e9f7ef; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .objectives h4 { margin-top: 0; color: #28a745; }
+        .objectives ul { margin-bottom: 0; }
+        .exam-tip { background-color: #f8f9fa; border-left: 4px solid #007bff; padding: 12px; margin: 15px 0; font-style: italic; }
+        .real-world { background-color: #fff8e1; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mentoria CompTIA Security+: Módulo IV - Aulas Essenciais</h1>
+        <p>Conteúdo Gerado e Detalhado pelo Professor AI, focado na profundidade e nos requisitos da certificação.</p>
+
+        <h2>🔗 Índice de Aulas</h2>
+        <div class="toc">
+            <a href="#aula89">Aula 89: Ataques e Defesas em Aplicações Móveis</a>
+            <a href="#aula90">Aula 90: OWASP Top 10 (2021) - Riscos Críticos</a>
+            <a href="#aula91">Aula 91: Testes com Burp Suite Avançado</a>
+            <a href="#aula92">Aula 92: Exploração de CMS (WordPress, Joomla)</a>
+            <a href="#aula93">Aula 93: Bypass de WAFs (Evasão e Obscurecimento)</a>
+            <a href="#aula94">Aula 94: Autenticação Quebrada (Broken Authentication)</a>
+            <a href="#aula95">Aula 95: Injeção de SQL Avançada (Union e Blind)</a>
+            <a href="#aula96">Aula 96: Cross-Site Scripting (XSS)</a>
+            <a href="#aula97">Aula 97: Injeção do NoSQL (A Seguir)</a>
+        </div>
+        <hr>
+
+        <a id="aula89"></a>
+        <h2>📱 Aula 89: Ataques e Defesas em Aplicações Móveis (Mobile Hacking)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Identificar vetores de ataque comuns em aplicações móveis (Android e iOS)</li>
+                <li>Compreender técnicas de engenharia reversa e armazenamento inseguro</li>
+                <li>Aplicar controles de mitigação de acordo com boas práticas e frameworks de segurança</li>
+            </ul>
+        </div>
+
+        <h3>1. Desafios Fundamentais da Segurança Móvel</h3>
+        <p>A segurança móvel é regida por dois pilares: a **Segurança do Cliente (Dispositivo)** e a **Segurança da Comunicação/Backend**. O modelo de ameaça da aplicação móvel é distinto de aplicações web, pois o código roda em um dispositivo sob controle do usuário (ou atacante).</p>
+
+        <div class="real-world">
+            <strong>Cenário Real:</strong> Uma fintech lança um app de pagamentos que armazena tokens de autenticação localmente sem criptografia. Um atacante com acesso físico realiza engenharia reversa e rouba esses tokens, assumindo identidades de usuários.
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Vetor de Ataque</th><th>Técnica Ofensiva</th><th>Ferramenta ou Técnica Defensiva</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Reverse Engineering</td><td>Uso de **Jadx** (Android) ou **IDA Pro** (Análise de Binário).</td><td>Ofuscação de código, verificação de integridade (root/jailbreak detection), uso de ambientes TEE (Trusted Execution Environment).</td></tr>
+                <tr><td>Insecure Data Storage</td><td>**ADB Shell** ou **iFile** para extrair arquivos de configuração.</td><td>Usar **Android KeyStore** ou **iOS KeyChain**; nunca armazenar segredos em SharedPreferences ou NSUserDefaults.</td></tr>
+                <tr><td>Insecure Communication</td><td>**SSL Pinning Bypass** com Frida ou Objection.</td><td>Implementar pinning de certificado robusto e validar a cadeia SSL rigorosamente.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> A CompTIA Security+ enfatiza o armazenamento seguro de credenciais e a proteção contra engenharia reversa. Saiba diferenciar entre armazenamento seguro e inseguro em dispositivos móveis.
+        </div>
+        
+        <h3>2. Simulação: Insecure Data Storage e Reverse Engineering</h3>
+        
+        <div class="simulation-box">
+            <h4>Simulação de Chaves "Hardcoded" (Reverse Engineering)</h4>
+            <p>O atacante busca por segredos (chaves de API) diretamente no código binário decompilado.</p>
+            <div class="code-block">
+                // Código Java/Kotlin (Simulado) <br>
+                public static final String API_KEY_VULNERABLE = <span class="vulnerable">"sv_prod_token_1a2b3c4d5e6f"</span>;
+            </div>
+            <button onclick="document.getElementById('reverseOutput').innerHTML = 'Ataque de Decompilação bem-sucedido. CHAVE DE API EXPOSTA: sv_prod_token_1a2b3c4d5e6f'">Simular Extração</button>
+            <div class="output" id="reverseOutput">Aguardando análise de binário...</div>
+            <p class="mitigation"><strong>Mitigação:</strong> Usar repositórios de segredos (*vaults*) ou **Android KeyStore/iOS KeyChain**.</p>
+
+            <h4 style="margin-top: 20px;">Simulação de Armazenamento Inseguro (Insecure Data Storage)</h4>
+            <input type="text" id="tokenValue" value="USUARIO_201_SESSAO_NAO_EXPIRADA" readonly>
+            <button onclick="document.getElementById('storageOutput').innerHTML = 'Ataque de Acesso ao Sistema de Arquivos (Root/Jailbreak) bem-sucedido. TOKEN DE SESSÃO ROUBADO: USUARIO_201_SESSAO_NAO_EXPIRADA'">Simular Acesso Local</button>
+            <div class="output" id="storageOutput">Aguardando acesso de root/jailbreak...</div>
+        </div>
+        <hr>
+
+        <a id="aula90"></a>
+        <h2>💥 Aula 90: OWASP Top 10 (2021) - Riscos Críticos de Aplicação</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Entender os princípios do OWASP Top 10 (edição 2021)</li>
+                <li>Relacionar cada risco com controles mitigadores exigidos pela certificação Security+</li>
+                <li>Simular ataques práticos em cenários controlados</li>
+            </ul>
+        </div>
+
+        <h3>1. Simulação Prática: A01 (Broken Access Control - IDOR) e A03 (Injection)</h3>
+        
+        <div class="simulation-box">
+            <h4>A01: Quebra de Controle de Acesso (IDOR)</h4>
+            <p>Usuário da Sessão: 201. Tenta acessar ID 202.</p>
+            <input type="text" id="requestedID_90" value="202" placeholder="Tente 100 (Admin) ou 202 (Maria)">
+            <button onclick="simulateAccessControl_90()">Simular Requisição (Vulnerável)</button>
+            <div class="output" id="acOutput_90"></div>
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Verificação de Propriedade/Autorização</span> no Backend.</p>
+
+            <h4 style="margin-top: 20px;">A03: Injeção (SQLi Conceitual)</h4>
+            <input type="text" id="sqliInput_90" value="' OR '1'='1" placeholder="Ex: ' OR '1'='1 --">
+            <button onclick="simulateInjection_90()">Simular Execução de Query (Insegura)</button>
+            <div class="output" id="injOutput_90"></div>
+            <div class="code-block">
+                // Query Gerada: "SELECT * FROM users WHERE name = '<span class='vulnerable'>' OR '1'='1</span>'"
+            </div>
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Queries Parametrizadas (Prepared Statements)</span>.</p>
+        </div>
+        
+        <h3>2. Estrutura OWASP Top 10 (2021) - Resumo</h3>
+        <table>
+            <thead><tr><th>Risco (A#)</th><th>Nome do Risco</th><th>Controlo de Mitigação (Security+)</th></tr></thead>
+            <tbody>
+                <tr><td>A01</td><td>Quebra de Controlo de Acesso</td><td>Princípio do Menor Privilégio e Verificação de Autorização.</td></tr>
+                <tr><td>A03</td><td>Injeção</td><td>Queries Parametrizadas e Validação de Entrada.</td></tr>
+                <tr><td>A07</td><td>Falhas de Identificação e Autenticação</td><td>MFA e Rate Limiting.</td></tr>
+                <tr><td>A06</td><td>Componentes Vulneráveis e Desatualizados</td><td>Gestão de Ciclo de Vida de Software (SCM) e ferramentas SCA (Software Composition Analysis).</td></tr>
+                <tr><td>A05</td><td>Configurações de Segurança Inseguras</td><td>Hardening, auditorias de configuração e automação de conformidade (ex: CIS Benchmarks).</td></tr>
+            </tbody>
+        </table>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> O OWASP Top 10 é um ponto focal na Security+. Conheça as causas, impactos e mitigação de cada item, com foco em A01, A03, A05 e A07.
+        </div>
+        <hr>
+
+        <a id="aula91"></a>
+        <h2>🛠️ Aula 91: Testes com Burp Suite Avançado</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Dominar os principais módulos do Burp Suite (Repeater, Intruder, Scanner)</li>
+                <li>Entender como usar o Intruder para ataques automatizados</li>
+                <li>Saber diferenciar entre testes ativos e passivos</li>
+            </ul>
+        </div>
+
+        <h3>1. Repeater, Intruder e Técnicas Ofensivas</h3>
+        <p>O **Repeater** permite ajuste fino e reenvio manual (bom para IDOR). O **Intruder** automatiza ataques.</p>
+        
+        <h4>Tipos de Ataque do Intruder:</h4>
+        <ul>
+            <li>**Sniper:** Uma única posição com uma lista (*payload list*).</li>
+            <li>**Pitchfork:** Múltiplas listas combinadas (1ª Lista A com 1ª Lista B, etc. - Ideal para pares Usuário:Senha).</li>
+            <li>**Cluster Bomb:** Todas as combinações possíveis entre as listas (Mais exaustivo, mais lento).</li>
+        </ul>
+
+        <div class="real-world">
+            <strong>Cenário Real:</strong> Durante um pentest, o analista usa o Intruder com Payload Sniper para testar 500 senhas comuns contra um campo de login, com base em uma wordlist personalizada.
+        </div>
+
+        <h3>2. Simulação Prática de Fluxo de Ataque (Conceitual)</h3>
+        <p>Análise de **Content-Length** no Intruder para detetar SQLi cega ou Injeção bem-sucedida.</p>
+        
+        <div class="simulation-box">
+            <h4>Análise de Resposta no Intruder (SQLi)</h4>
+            <p>O atacante envia 1000 *payloads* via Intruder. A *payload* maliciosa é a única que retorna um tamanho de resposta incomum.</p>
+            <div class="code-block">
+                // Resposta Normal: HTTP/1.1 200 OK (Content-Length: 500 bytes) <br>
+                // Resposta com Injeção SUCEDIDA: HTTP/1.1 200 OK (Content-Length: <span class="vulnerable">15,000 bytes</span>)
+            </div>
+            <button onclick="alert('Instruir os alunos a monitorar o Content Length no Intruder para detectar extração maciça de dados (SQLi).')">Instrução Pedagógica</button>
+            <p class="mitigation"><strong>Mitigação:</strong> **Scanner Ativo** do Burp testa o servidor, mas é barulhento e deve ser usado com autorização. O **Passivo** é furtivo.</p>
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> Saiba identificar quando usar cada modo do Intruder e qual é a diferença entre scan ativo e passivo. Saiba que o Scanner Ativo pode gerar falso positivos/negativos.
+        </div>
+        <hr>
+
+        <a id="aula92"></a>
+        <h2>🌐 Aula 92: Exploração de CMS (WordPress, Joomla)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Identificar riscos comuns em CMS populares</li>
+                <li>Usar o WPScan para reconhecimento</li>
+                <li>Entender como RCE pode ocorrer via upload inseguro</li>
+            </ul>
+        </div>
+
+        <h3>1. Vetores de Risco e Ferramentas (WPScan)</h3>
+        <p>O maior risco (A06) reside nos **Plugins/Extensões** desatualizados ou mal codificados. **WPScan** é a ferramenta de reconhecimento essencial.</p>
+        
+        <div class="code-block">
+            // Exemplo de Comando WPScan (Ofensiva) <br>
+            wpscan --url https://alvo.com --enumerate p,u,vt --api-token &lt;token&gt;
+        </div>
+        
+        <h3>2. Simulação: RCE via Upload Inseguro (A06)</h3>
+        
+        <div class="simulation-box">
+            <h4>Tentativa de RCE (Web Shell)</h4>
+            <p>Se o CMS não verificar a extensão do arquivo (*blacklist* mal implementada), o RCE é possível.</p>
+            
+            <label for="uploadFile_92">Simular Nome do Arquivo de Upload (Tente: webshell.php):</label>
+            <input type="text" id="uploadFile_92" value="webshell.php">
+            <button onclick="simulateRCEUpload_92()">Simular Tentativa de RCE</button>
+            <div class="output" id="uploadOutput_92"></div>
+
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Proibir a execução de scripts PHP no diretório de *uploads*</span> (via <code>.htaccess</code>) e validar o tipo de arquivo (*whitelisting*).</p>
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> A Security+ pergunta sobre mitigação de uploads maliciosos. A resposta ideal envolve *whitelisting* de extensões, sandboxing e desabilitar execução no diretório de uploads.
+        </div>
+        <hr>
+
+        <a id="aula93"></a>
+        <h2>🚫 Aula 93: Bypass de WAFs (Evasão e Obscurecimento)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Compreender como os WAFs funcionam e suas limitações</li>
+                <li>Aplicar técnicas de ofuscamento para evasão</li>
+                <li>Implementar proteções eficazes contra essas técnicas</li>
+            </ul>
+        </div>
+
+        <h3>1. Técnicas de Obscurecimento (Ofensiva Avançada)</h3>
+        <p>Explorar como a aplicação interpreta a *payload* (que é diferente de como o WAF filtra).</p>
+        
+        <table>
+            <thead><tr><th>Técnica</th><th>Exemplo de Bypass</th><th>Mitigação Recomendada</th></tr></thead>
+            <tbody>
+                <tr><td>Codificação Dupla</td><td><code>%2553</code> em vez de <code>%53</code> (para S).</td><td>Descodificação recursiva antes da análise.</td></tr>
+                <tr><td>Comentários Inline (SQLi)</td><td><code>S/**/ELECT * FROM users</code></td><td>Remoção de comentários durante a normalização.</td></tr>
+                <tr><td>HTTP Parameter Pollution (HPP)</td><td><code>?id=1&id=&lt;payload&gt;</code></td><td>Validação rigorosa de parâmetros e uso de listas brancas.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="real-world">
+            <strong>Cenário Real:</strong> Um atacante evita um WAF comum usando codificação dupla em uma injeção SQL. O WAF só descodifica uma vez, não detectando <code>UNION SELECT</code>.
+        </div>
+
+        <h3>2. Simulação Prática: Obscurecimento de SQLi (Conceptual)</h3>
+        
+        <div class="simulation-box">
+            <h4>Teste de Evasão de WAF</h4>
+            <p>Ataque codificado para quebrar a assinatura <code>UNION SELECT</code>.</p>
+            <label for="payloadInput_93">Payload (Ex: ' %55nIoN/**/%53eLeCt user, password From users --'):</label>
+            <input type="text" id="payloadInput_93" value="' %55nIoN/**/%53eLeCt user, password From users --" style="width: 80%;">
+            <button onclick="simulateWAFCheck_93()">Verificar WAF</button>
+            <div class="output" id="wafOutput_93"></div>
+
+            <p class="mitigation"><strong>Mitigação:</strong> **Normalização** (Descodificação recursiva + remoção de comentários) antes de verificar a assinatura.</p>
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> Saiba que os WAFs baseados em assinatura falham contra payloads ofuscadas. A Security+ valoriza soluções de defesa em profundidade.
+        </div>
+        <hr>
+
+        <a id="aula94"></a>
+        <h2>🔒 Aula 94: Autenticação Quebrada e Gestão de Sessão (A07)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Identificar falhas comuns em sistemas de autenticação</li>
+                <li>Entender como a má gestão de sessão pode comprometer contas</li>
+                <li>Implementar controles eficazes de segurança</li>
+            </ul>
+        </div>
+
+        <h3>1. Vetores de Risco de Autenticação</h3>
+        <ul>
+            <li>**Enumeração de Utilizadores:** Respostas de erro diferentes para utilizador válido vs. inválido.</li>
+            <li>**Sessões Expostas:** *Cookies* sem *flags* **Secure** ou **HttpOnly**.</li>
+            <li>**Session Fixation:** O servidor não regenera o ID de Sessão após o login.</li>
+            <li>**Falhas em MFA:** Implementação fraca ou bypass de segundo fator.</li>
+        </ul>
+
+        <h3>2. Simulação: Falhas de Autenticação</h3>
+        
+        <div class="simulation-box">
+            <h4>Ataque de Enumeração</h4>
+            <input type="text" id="enumUsername_94" value="hacker">
+            <button onclick="simulateEnumeration_94()">Simular Login</button>
+            <div class="output" id="enumOutput_94"></div>
+
+            <h4 style="margin-top: 20px;">Ataque de Session Fixation</h4>
+            <p>ID forçado pelo Atacante: <b>fix_session_12345</b>. O utilizador faz o login com este ID.</p>
+            <button onclick="simulateSessionFixation_94()">Simular Login com Sucesso</button>
+            <div class="output" id="fixationOutput_94"></div>
+            
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Regenerar o ID de Sessão APÓS o login.</span> Usar **MFA** e **Rate Limiting**.</p>
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> Session fixation é um tópico clássico da Security+. Lembre-se: o ID de sessão deve ser **regenerado após autenticação bem-sucedida**.
+        </div>
+        <hr>
+
+        <a id="aula95"></a>
+        <h2>💾 Aula 95: Injeção de SQL Avançada (Union-Based e Blind SQLi)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Executar extração de dados com Union-Based SQLi</li>
+                <li>Entender e detectar Blind SQLi (Boolean e Time-Based)</li>
+                <li>Aplicar mitigação eficaz com prepared statements</li>
+            </ul>
+        </div>
+
+        <h3>1. Union-Based SQLi (Extração Visível)</h3>
+        <p>Requer que o atacante descubra o **número de colunas** (<code>ORDER BY X</code>) e **compatibilidade de tipos de dados**.</p>
+        
+        <div class="code-block">
+            // Exemplo de Union-Based para extrair a versão do DB e dados <br>
+            ?id=-1' UNION SELECT 1, user(), password, 4 FROM users --
+        </div>
+
+        <h3>2. Blind SQLi (Extração Invisível)</h3>
+        <ul>
+            <li>**Boolean-Based:** Inferir dados observando pequenas mudanças na página (Verdadeiro/Falso).</li>
+            <li>**Time-Based:** Inferir dados observando um atraso de tempo (ex: <code>IF(condição, SLEEP(5), 1)</code>).</li>
+        </ul>
+        
+        <h3>3. Simulação: Extração de Dados (Union)</h3>
+        
+        <div class="simulation-box">
+            <label for="sqlInput_95">Simular Input do ID (Tente extrair o nome da tabela):</label>
+            <input type="text" id="sqlInput_95" value="-1' UNION SELECT 1, table_name, 3 FROM information_schema.tables --" style="width: 80%;">
+            <button onclick="simulateSQLi_95()">Executar Injeção</button>
+            <div class="output" id="sqlOutput_95"></div>
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Queries Parametrizadas (Prepared Statements)</span>. (A defesa é a mesma para SQLi simples e avançada).</p>
+        </div>
+
+        <div class="real-world">
+            <strong>Cenário Real:</strong> Um teste de penetração identifica Blind SQLi em um formulário de feedback. O analista usa ferramentas como sqlmap com delay para extrair dados sem feedback visível.
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> Blind SQLi não produz erros visíveis, mas ainda é perigoso. A mitigação é sempre a mesma: input validation e prepared statements.
+        </div>
+        <hr>
+
+        <a id="aula96"></a>
+        <h2>💥 Aula 96: Cross-Site Scripting (XSS) (Stored, Reflected e DOM-Based)</h2>
+        
+        <div class="objectives">
+            <h4>Objetivos da Aula</h4>
+            <ul>
+                <li>Distinguir entre os três tipos de XSS</li>
+                <li>Entender o impacto de cada tipo</li>
+                <li>Aplicar mitigação com encoding, CSP e flags de cookie</li>
+            </ul>
+        </div>
+
+        <h3>1. Tipos de XSS e Vetores</h3>
+        <table>
+            <thead><tr><th>Tipo</th><th>Vetor</th><th>Severidade</th></tr></thead>
+            <tbody>
+                <tr><td>Stored (Armazenado)</td><td><em>Payload</em> guardada no BD (comentários).</td><td>Máxima (Afeta todos os utilizadores).</td></tr>
+                <tr><td>Reflected (Refletido)</td><td><em>Payload</em> na URL, refletida na resposta.</td><td>Alta (Requer interação da vítima).</td></tr>
+                <tr><td>DOM-Based</td><td>Falha na manipulação JavaScript do lado do cliente (sem servidor).</td><td>Alta (Difícil deteção por WAF).</td></tr>
+            </tbody>
+        </table>
+        
+        <h3>2. Simulação: XSS Refletido e Mitigação</h3>
+        
+        <div class="simulation-box">
+            <label for="searchQuery_96">Simular Parâmetro 'q' (Payload):</label>
+            <input type="text" id="searchQuery_96" value="<script>alert('XSS Ativo!')</script>" style="width: 80%;">
+            <button onclick="simulateXSS_96(false)">Simular Injeção (Vulnerável)</button>
+            <button onclick="simulateXSS_96(true)">Simular Injeção (Mitigação)</button>
+            <div class="output" id="search-result_96">Aguardando pesquisa...</div>
+
+            <p class="mitigation"><strong>Mitigação:</strong> <span class="mitigation">Output Encoding (Codificação da Saída)</span>. Usar <strong>Content Security Policy (CSP)</strong> e <strong>HttpOnly Flag</strong> para cookies.</p>
+        </div>
+
+        <div class="exam-tip">
+            <strong>💡 Dica de Exame:</strong> Stored XSS é mais perigoso, mas DOM-based é mais difícil de mitigar. CSP é uma defesa moderna e eficaz contra XSS.
+        </div>
+        <hr>
+
+        <a id="aula97"></a>
+        <h2>💻 Aula 97: Injeção do NoSQL (A Seguir)</h2>
+        <p>Previsão: Esta aula irá detalhar a diferença entre SQLi e a **Injeção em bases de dados não relacionais (MongoDB, CouchDB)**. Focará na manipulação de **operadores lógicos** (ex: <code>$gt</code>, <code>$ne</code>) e na substituição de *strings* por **objetos JSON** (ex: <code>$where: "this.password.length > 1"</code>), que são executados no motor da base de dados.</p>
+        <p>Ataque Principal: Injeção de autenticação via manipulação do objeto de consulta (ex: <code>username: {$ne: null}, password: '...'</code>).</p>
+
+        <div class="objectives">
+            <h4>O que será coberto na Aula 97 (Próxima)</h4>
+            <ul>
+                <li>Formato de consultas NoSQL e operadores especiais</li>
+                <li>Exploração de autenticação com payloads JSON</li>
+                <li>Mitigação com validação estrita de tipo e uso de bibliotecas ORM para NoSQL</li>
+            </ul>
+        </div>
+        <hr>
+        
+        <p style="text-align: center; font-style: italic; margin-top: 40px;">Fim do Conteúdo Integrado. Próximo a ser gerado: Aula 97 (NoSQL Injection).</p>
+
+    </div>
+
+    <script>
+        // --- AULA 89 Scripts (Móvel) ---
+        // Funções simples já embutidas no onclick (reverseOutput, storageOutput).
+
+        // --- AULA 90 Scripts (OWASP) ---
+        const USERS_DATA_90 = {
+            100: { name: "Alice Admin", balance: 50000.00, role: "Admin" },
+            201: { name: "João Silva", balance: 1500.50, role: "User" },
+            202: { name: "Maria Souza", balance: 980.75, role: "User" }
+        };
+        let CURRENT_SESSION_ID_90 = 201; 
+
+        function simulateAccessControl_90() {
+            const requestedID = parseInt(document.getElementById('requestedID_90').value);
+            const output = document.getElementById('acOutput_90');
+            
+            if (USERS_DATA_90[requestedID]) {
+                // Lógica Vulnerável: Não checa se o ID da sessão é igual ao ID solicitado
+                if (requestedID !== CURRENT_SESSION_ID_90 && USERS_DATA_90[CURRENT_SESSION_ID_90].role !== "Admin") {
+                    // Simulação da falha de autorização
+                    output.innerHTML = `<span class="vulnerable">**A01 - Controlo de Acesso Quebrado (IDOR)!**</span><br>DADOS ACESSADOS (ID ${requestedID}): Saldo: R$ ${USERS_DATA_90[requestedID].balance.toFixed(2)}`;
+                } else {
+                     output.innerHTML = `<span class="mitigation">✔ Acesso Permitido.</span>`;
+                }
+            } else {
+                output.innerHTML = `Registro ID ${requestedID} não encontrado.`;
+            }
+        }
+
+        function simulateInjection_90() {
+            const input = document.getElementById('sqliInput_90').value;
+            const output = document.getElementById('injOutput_90');
+
+            if (input.includes("' OR '1'='1")) {
+                output.innerHTML = `<span class="vulnerable">**A03 - ATAQUE DE INJEÇÃO (SQLi)!**</span><br>Query Gerada: SELECT * FROM users WHERE name = '${input}'<br>Resultado: Servidor retorna todos os registos.`;
+            } else {
+                 output.innerHTML = `Query tratada como texto. Nenhum resultado injetado.`;
+            }
+        }
+        
+        // --- AULA 92 Scripts (CMS) ---
+        function simulateRCEUpload_92() {
+            const fileName = document.getElementById('uploadFile_92').value;
+            const output = document.getElementById('uploadOutput_92');
+            
+            if (fileName.toLowerCase().endsWith('.php') || fileName.toLowerCase().endsWith('.phtml')) {
+                output.innerHTML = `<span class="vulnerable">**RCE VIA UPLOAD INSEGURO CONFIRMADO!**</span><br>[SERVER] Arquivo ${fileName} aceito no diretório /wp-content/uploads/<br>Próxima Ação: Executar comandos no servidor.`;
+            } else {
+                output.innerHTML = `[SERVER] Arquivo ${fileName} aceito. Upload seguro.`;
+            }
+        }
+
+        // --- AULA 93 Scripts (WAF) ---
+        const WAF_SIGNATURE_93 = /union\s+select/i;
+
+        function simulateWAFCheck_93() {
+            const payload = document.getElementById('payloadInput_93').value;
+            const output = document.getElementById('wafOutput_93');
+            
+            // Simulação de um WAF que só descodifica uma vez e não normaliza comentários
+            let decodedPayload = decodeURIComponent(payload); 
+            
+            if (WAF_SIGNATURE_93.test(decodedPayload.toLowerCase().replace(/\/\*\*\/|\s+/g, ' '))) {
+                 output.innerHTML = `[WAF] REJEITADO: Assinatura 'UNION SELECT' detectada após normalização. WAF ROBUSTO.`;
+            } else if (WAF_SIGNATURE_93.test(decodedPayload)) {
+                 output.innerHTML = `[WAF] REJEITADO: Assinatura 'UNION SELECT' detectada na primeira descodificação. WAF MÉDIO.`;
+            } else {
+                 output.innerHTML = `<span class="vulnerable">[WAF] BYPASS SUCEDIDO: Aprovado. (Payload: ${decodedPayload})</span>. O WAF falhou em lidar com a obscuridade.`;
+            }
+        }
+        
+        // --- AULA 94 Scripts (Autenticação) ---
+        const USERS_94 = { "admin": "1234Admin!", "professor": "AulaSegura2025" };
+        const ATTACKER_FIXED_SESSION_ID_94 = "fix_session_12345";
+
+        function simulateEnumeration_94() {
+            const username = document.getElementById('enumUsername_94').value;
+            const output = document.getElementById('enumOutput_94');
+
+            let message = "";
+            if (!USERS_94[username]) {
+                message = `<span class="vulnerable">⚠ ERRO (Falha de Enumeração): Utilizador '${username}' não encontrado.</span>`;
+            } else {
+                message = `<span class="mitigation">✔ INFO (Falha de Enumeração): Utilizador '${username}' VÁLIDO.</span> Palavra-passe incorreta.`;
+            }
+            output.innerHTML = message;
+        }
+
+        function simulateSessionFixation_94() {
+            const output = document.getElementById('fixationOutput_94');
+            const username = "professor"; // Utilizador autenticado
+            
+            let loginResult = `[SERVIDOR] Autenticação SUCESSO para '${username}'.`;
+            let sessionInfo = `[SESSÃO] ID de Sessão Não Regenerado: Usando o ID forçado pelo Atacante: **${ATTACKER_FIXED_SESSION_ID_94}**`;
+            
+            output.innerHTML = `${loginResult}<br><span class="vulnerable">${sessionInfo}</span><br><span class="vulnerable">**RESULTADO:** O atacante assume agora a sessão autenticada.`;
+        }
+        
+        // --- AULA 95 Scripts (SQL Avançada) ---
+        const DB_STRUCTURE_95 = {
+            system_tables: { table_name: "users" },
+            users: [{ email: "secret@corp.com" }]
+        };
+        
+        function simulateSQLi_95() {
+            const id = document.getElementById('sqlInput_95').value;
+            const output = document.getElementById('sqlOutput_95');
+
+            let result = "Conteúdo não encontrado.";
+
+            if (id.includes("UNION SELECT")) {
+                if (id.includes("table_name")) {
+                    result = `<span class="vulnerable">⚠ RESULTADO DA INJEÇÃO:</span> Extração da Tabela do Sistema SUCEDIDA. <br> Nome da Tabela Confidencial: <b>${DB_STRUCTURE_95.system_tables.table_name}</b>`;
+                } else if (id.includes("password") || id.includes("email")) {
+                    result = `<span class="vulnerable">⚠ RESULTADO DA INJEÇÃO:</span> Extração de Credenciais SUCEDIDA. <br> Email do Admin: <b>${DB_STRUCTURE_95.users[0].email}</b>`;
+                } else {
+                    result = "Injeção tentada, mas sem resultado visível.";
+                }
+            } else if (id === "1") {
+                result = "Artigo: Artigo A";
+            } else {
+                result = "Conteúdo não encontrado.";
+            }
+
+            output.innerHTML = result;
+        }
+        
+        // --- AULA 96 Scripts (XSS) ---
+        function encodeHTML_96(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/\//g, '&#x2F;');
+        }
+
+        function simulateXSS_96(mitigated) {
+            const inputElement = document.getElementById('searchQuery_96');
+            const outputElement = document.getElementById('search-result_96');
+            const unsafeInput = inputElement.value;
+            let finalOutput = '';
+
+            if (mitigated) {
+                const safeInput = encodeHTML_96(unsafeInput);
+                finalOutput = `Resultado (Seguro): <span class="mitigation">${safeInput}</span>`;
+                outputElement.innerHTML = finalOutput;
+                alert('DEFESA ATIVA: O script foi exibido como texto, não executado (Output Encoding).');
+            } else {
+                alert('⚠ VULNERÁVEL: A payload XSS está prestes a ser injetada e executada! (Se a função alert não aparecer, o browser bloqueou o script.)');
+                finalOutput = `Resultado (Vulnerável): <span class="vulnerable">${unsafeInput}</span>`;
+                outputElement.innerHTML = finalOutput; 
+            }
+        }
+    </script>
+</body>
+</html>
